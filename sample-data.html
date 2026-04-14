@@ -1,0 +1,131 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sample data view for Project Farm 56" />
+  <title>Sample Data | Project Farm 56</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="header">
+      <div class="container navbar">
+        <a class="branding" href="index 6.html">
+          <span class="brand-mark">PF</span>
+          <div class="brand-details">
+            <span class="brand-name">Project Farm 56</span>
+            <span class="brand-sub">Sample Data</span>
+          </div>
+        </a>
+        <nav class="nav-list">
+          <a href="index 6.html">Home</a>
+          <a href="login.html">Login</a>
+          <a href="input data.html">Input Data</a>
+          <a href="data.html">Data</a>
+          <a href="sample-data.html">Sample Data</a>
+          <a href="graph.html">Graph</a>
+          <a href="content.html">Content</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Sample Dataset</h2>
+            <p>Reference records and filtered sample entries for Project Farm 56.</p>
+          </div>
+          <a class="btn btn-secondary" href="data.html">View full data</a>
+        </div>
+
+        <div class="filter-bar">
+          <span>Filter by type:</span>
+          <input id="searchInput" class="filter-input" type="text" placeholder="Search dataset name or status" />
+        </div>
+<section id="sample-data" class="section">
+      <h2>Sample Data Table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Climate Zone</th>
+            <th>Average Temperature (°C)</th>
+            <th>Average Rainfall (mm)</th>
+            <th>Soil pH</th>
+            <th>Crop Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Location 1</td>
+            <td>Humid</td>
+            <td>25</td>
+            <td>100</td>
+            <td>6.5</td>
+            <td>Wheat</td>
+          </tr>
+          <tr>
+            <td>Location 2</td>
+            <td>Tropical</td>
+            <td>28</td>
+            <td>120</td>
+            <td>7.0</td>
+            <td>Sweet Potato</td>
+          </tr>
+          <tr>
+            <td>Location 3</td>
+            <td>Arid</td>
+            <td>30</td>
+            <td>50</td>
+            <td>5.5</td>
+            <td>Maize</td>
+          </tr>
+          <tr>
+            <td>Location 4</td>
+            <td>Subtropical</td>
+            <td>22</td>
+            <td>80</td>
+            <td>6.0</td>
+            <td>Barley</td>
+          </tr>
+          <tr>
+            <td>Location 5</td>
+            <td>Semi-arid</td>
+            <td>20</td>
+            <td>90</td>
+            <td>6.8</td>
+            <td>Soybean</td>
+          </tr>
+          <tr>
+            <td>Location 6</td>
+            <td>Hot & Wet</td>
+            <td>18</td>
+            <td>110</td>
+            <td>7.2</td>
+            <td>Rice</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer">
+      Sample data module for Project Farm 56 • independent page
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase().trim();
+      const rows = document.querySelectorAll('#sample-data tbody tr');
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

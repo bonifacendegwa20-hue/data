@@ -1,0 +1,229 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Analytics and graph metrics for Project Farm 56" />
+  <title>Graph | Project Farm 56</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="header">
+      <div class="container navbar">
+        <a class="branding" href="index 6.html">
+          <span class="brand-mark">PF</span>
+          <div class="brand-details">
+            <span class="brand-name">Project Farm 56</span>
+            <span class="brand-sub">Analytics</span>
+          </div>
+        </a>
+        <nav class="nav-list">
+          <a href="index 6.html">Home</a>
+          <a href="login.html">Login</a>
+          <a href="input data.html">Input Data</a>
+          <a href="data.html">Data</a>
+          <a href="sample-data.html">Sample Data</a>
+          <a class="active" href="graph.html">Graph</a>
+          <a href="content.html">Content</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Performance Dashboard</h2>
+            <p>Interactive metrics for farm performance and operations planning.</p>
+          </div>
+          <a class="btn btn-secondary" href="data.html">Back to data</a>
+        </div>
+      </section>
+
+      <section id="graph" class="section">
+        <div class="section-title">
+          <div>
+            <h2>Climate & Soil Trends</h2>
+            <p>Compare temperature, precipitation, and soil pH over time with separate axis support.</p>
+          </div>
+          <a class="btn btn-primary" href="sample-data.html">Open sample data</a>
+        </div>
+
+        <canvas id="climateTrendsGraph" class="graph" aria-label="Climate trends chart" role="img"></canvas>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <div>
+            <h2>Production Trends</h2>
+            <p>View output distribution across field categories.</p>
+          </div>
+        </div>
+
+        <div class="card-graph">
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-label">Crop Yield</span>
+              <div class="bar-track"><div class="bar-fill" data-value="92"></div></div>
+              <strong>92%</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Resource Use</span>
+              <div class="bar-track"><div class="bar-fill" data-value="76"></div></div>
+              <strong>76%</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Logistics</span>
+              <div class="bar-track"><div class="bar-fill" data-value="64"></div></div>
+              <strong>64%</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Quality</span>
+              <div class="bar-track"><div class="bar-fill" data-value="88"></div></div>
+              <strong>88%</strong>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span>Metrics are derived from current production records.</span>
+            <span>Use this page to benchmark operations each week.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Analytics module for Project Farm 56 • independent page
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('climateTrendsGraph').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Temperature (°C)',
+          data: [20, 22, 25, 28, 30, 32],
+          borderColor: 'rgba(124, 58, 237, 1)',
+          backgroundColor: 'rgba(124, 58, 237, 0.2)',
+          yAxisID: 'y',
+        }, {
+          label: 'Precipitation (mm)',
+          data: [50, 60, 70, 80, 90, 100],
+          borderColor: 'rgba(56, 189, 248, 1)',
+          backgroundColor: 'rgba(56, 189, 248, 0.2)',
+          yAxisID: 'y1',
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            type: 'linear',
+            display: true,
+            position: 'left',
+          },
+          y1: {
+            type: 'linear',
+            display: true,
+            position: 'right',
+            grid: {
+              drawOnChartArea: false,
+            },
+          },
+        },
+      },
+    });
+  </script>
+</body>
+</html>
+    const sampleData = {
+      labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+      datasets: [
+        {
+          label: 'Temperature (°C)',
+          data: [5, 7, 10, 15, 20, 25],
+          borderColor: 'rgba(56, 189, 248, 1)',
+          backgroundColor: 'rgba(56, 189, 248, 0.2)',
+          tension: 0.3,
+          yAxisID: 'y',
+          pointRadius: 5,
+          pointHoverRadius: 7
+        },
+        {
+          label: 'Precipitation (mm)',
+          data: [100, 120, 50, 80, 90, 110],
+          borderColor: 'rgba(236, 72, 153, 1)',
+          backgroundColor: 'rgba(236, 72, 153, 0.2)',
+          tension: 0.3,
+          yAxisID: 'y',
+          borderDash: [6, 4],
+          pointRadius: 5,
+          pointHoverRadius: 7
+        },
+        {
+          label: 'Soil pH',
+          data: [6.5, 6.8, 7.0, 7.2, 7.5, 7.8],
+          borderColor: 'rgba(34, 197, 94, 1)',
+          backgroundColor: 'rgba(34, 197, 94, 0.2)',
+          tension: 0.3,
+          yAxisID: 'y1',
+          pointRadius: 5,
+          pointHoverRadius: 7
+        }
+      ]
+    };
+
+    const ctx = document.getElementById('climateTrendsGraph').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: sampleData,
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'top'
+          },
+          title: {
+            display: true,
+            text: 'Climate Trends Over Time'
+          }
+        },
+        scales: {
+          y: {
+            type: 'linear',
+            position: 'left',
+            title: {
+              display: true,
+              text: 'Temperature / Precipitation'
+            },
+            beginAtZero: false
+          },
+          y1: {
+            type: 'linear',
+            position: 'right',
+            title: {
+              display: true,
+              text: 'Soil pH'
+            },
+            min: 5,
+            max: 9,
+            grid: {
+              drawOnChartArea: false
+            }
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+      const value = bar.dataset.value;
+      setTimeout(() => {
+        bar.style.width = value + '%';
+      }, 100);
+    });
+  </script>
+</body>
+</html>
